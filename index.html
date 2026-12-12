@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get a personalised 90-day home care plan based on your home profile and last service. Built for Urban Company customers.">
+  <title>Home Care Planner – Urban Company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" aria-label="Home Care Planner by Urban Company">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+            <path d="M3 10.5L12 3l9 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.5 9.8V21h13V9.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.5 21v-5.5a2.5 2.5 0 0 1 5 0V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="brandName">Home Care Planner</span>
+          <span class="brand-sub">by Urban Company</span>
+        </div>
+      </div>
+      <span class="beta-badge" aria-label="Beta version">Beta</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <p class="eyebrow">Your home, cared for</p>
+        <h1 id="hero-heading" class="hero-title">What does your home need next?</h1>
+        <p class="hero-desc">Tell us about your home and your last service. We'll build a 90-day care plan so you're never caught off guard.</p>
+        <div class="hero-trust" aria-label="Highlights">
+          <span class="trust-pill">
+            <svg class="pill-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Takes 1 minute
+          </span>
+          <span class="trust-pill">
+            <svg class="pill-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Z" stroke="currentColor" stroke-width="1.6"/><path d="m8 10 2.5 2.5L16 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Personalised plan
+          </span>
+          <span class="trust-pill">
+            <svg class="pill-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            No booking made
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" id="profile" aria-labelledby="form-heading">
+      <div class="container">
+        <div class="card form-card">
+          <div class="card-header">
+            <p class="card-step">Step 1 of 1</p>
+            <h2 id="form-heading" class="card-title">Tell us about your home</h2>
+            <p class="card-sub">All fields marked <span class="req-mark" aria-hidden="true">*</span><span class="sr-only">required</span> are needed to build your plan.</p>
+          </div>
+
+          <form id="plannerForm" novalidate>
+            <div class="form-grid">
+              <!-- City -->
+              <div class="field" id="field-city">
+                <label class="field-label" for="city">City <span class="req-mark" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="city" name="city" class="input" required aria-required="true" aria-describedby="error-city">
+                    <option value="">Select your city</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Delhi / NCR">Delhi / NCR</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Kolkata">Kolkata</option>
+                    <option value="Ahmedabad">Ahmedabad</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <p class="error-msg" id="error-city" role="status" aria-live="polite"></p>
+              </div>
+
+              <!-- Home type -->
+              <div class="field" id="field-homeType">
+                <label class="field-label" for="homeType">Home type <span class="req-mark" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="homeType" name="homeType" class="input" required aria-required="true" aria-describedby="error-homeType">
+                    <option value="">Select home type</option>
+                    <option value="1 BHK / Studio">1 BHK / Studio</option>
+                    <option value="2 BHK">2 BHK</option>
+                    <option value="3 BHK">3 BHK</option>
+                    <option value="4+ BHK / Villa">4+ BHK / Villa</option>
+                  </select>
+                </div>
+                <p class="error-msg" id="error-homeType" role="status" aria-live="polite"></p>
+              </div>
+
+              <!-- Tenure -->
+              <div class="field" id="field-tenure">
+                <label class="field-label" for="tenure">Owned or rented <span class="req-mark" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="tenure" name="tenure" class="input" required aria-required="true" aria-describedby="error-tenure">
+                    <option value="">Select one</option>
+                    <option value="Owner">Owner</option>
+                    <option value="Renter / Tenant">Renter / Tenant</option>
+                  </select>
+                </div>
+                <p class="error-msg" id="error-tenure" role="status" aria-live="polite"></p>
+              </div>
+
+              <!-- Household -->
+              <div class="field" id="field-household">
+                <label class="field-label" for="household">Household <span class="req-mark" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="household" name="household" class="input" required aria-required="true" aria-describedby="error-household">
+                    <option value="">Who lives here?</option>
+                    <option value="Alone">Alone</option>
+                    <option value="Couple">Couple</option>
+                    <option value="Family with kids">Family with kids</option>
+                    <option value="Family with elderly">Family with elderly</option>
+                    <option value="Flatmates">Flatmates</option>
+                  </select>
+                </div>
+                <p class="error-msg" id="error-household" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- Last service -->
+            <div class="field field-full" id="field-lastService">
+              <fieldset class="fieldset" aria-describedby="error-lastService">
+                <legend class="field-label">Last service booked <span class="req-mark" aria-hidden="true">*</span></legend>
+                <p class="field-hint">Pick the one you booked most recently.</p>
+                <div class="chip-group" id="lastServiceGroup">
+                  <label class="chip">
+                    <input type="radio" name="lastService" value="AC Service" required>
+                    <span class="chip-ui">
+                      <span class="chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 10h16M7 6l2 4m6-4-2 4m-6 4 2 4m6-4-2 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      </span>
+                      <span class="chip-label">AC Service</span>
+                    </span>
+                  </label>
+                  <label class="chip">
+                    <input type="radio" name="lastService" value="Deep Clean">
+                    <span class="chip-ui">
+                      <span class="chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 3v7m0 0 2 8a2 2 0 0 0 2 1.5h0a2 2 0 0 0 2-1.5l2-8M6 10h8M16 4l2 2-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      </span>
+                      <span class="chip-label">Deep Clean</span>
+                    </span>
+                  </label>
+                  <label class="chip">
+                    <input type="radio" name="lastService" value="Salon / Beauty">
+                    <span class="chip-ui">
+                      <span class="chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 4c0 3 2 4 4 6 2-2 4-3 4-6M9 14l-3 6m9-6 3 6M9 14h6l-3-4-3 4Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="chip-label">Salon / Beauty</span>
+                    </span>
+                  </label>
+                  <label class="chip">
+                    <input type="radio" name="lastService" value="Plumbing">
+                    <span class="chip-ui">
+                      <span class="chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 4h4v3a2 2 0 0 0 2 2h3v4h-3a2 2 0 0 0-2 2v3H7v-3a2 2 0 0 0-2-2H2V9h3a2 2 0 0 0 2-2V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="chip-label">Plumbing</span>
+                    </span>
+                  </label>
+                  <label class="chip">
+                    <input type="radio" name="lastService" value="Electrical">
+                    <span class="chip-ui">
+                      <span class="chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 3 5 14h6l-1 7 9-12h-6l0 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="chip-label">Electrical</span>
+                    </span>
+                  </label>
+                  <label class="chip">
+                    <input type="radio" name="lastService" value="Carpentry">
+                    <span class="chip-ui">
+                      <span class="chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 4 4 14l3 6 3-3 10-10-6-3Zm-4 10 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="chip-label">Carpentry</span>
+                    </span>
+                  </label>
+                  <label class="chip">
+                    <input type="radio" name="lastService" value="Painting">
+                    <span class="chip-ui">
+                      <span class="chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v5a2 2 0 0 1-2 2h-1v2.5a2 2 0 1 1-4 0V11H9a2 2 0 0 1-2-2V4Zm0 2h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      </span>
+                      <span class="chip-label">Painting</span>
+                    </span>
+                  </label>
+                  <label class="chip">
+                    <input type="radio" name="lastService" value="Pest Control">
+                    <span class="chip-ui">
+                      <span class="chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 8V6a3 3 0 1 1 6 0v2M7 9h10l-1 9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2L7 9Zm-2 2h2m10 0h2M5 16h2m10 0h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      </span>
+                      <span class="chip-label">Pest Control</span>
+                    </span>
+                  </label>
+                  <label class="chip">
+                    <input type="radio" name="lastService" value="Appliance Repair">
+                    <span class="chip-ui">
+                      <span class="chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14.5 5.5a3 3 0 0 0-4 3.8L5 14.8 7.2 17l5.5-5.5a3 3 0 0 0 3.8-4l-2.2 2.2-1.8-1.8 2-2.4Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="chip-label">Appliance Repair</span>
+                    </span>
+                  </label>
+                  <label class="chip">
+                    <input type="radio" name="lastService" value="Massage / Wellness">
+                    <span class="chip-ui">
+                      <span class="chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="chip-label">Massage / Wellness</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+              <p class="error-msg" id="error-lastService" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="form-grid">
+              <!-- Booked when -->
+              <div class="field" id="field-bookedWhen">
+                <label class="field-label" for="bookedWhen">When did you book it? <span class="req-mark" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="bookedWhen" name="bookedWhen" class="input" required aria-required="true" aria-describedby="error-bookedWhen">
+                    <option value="">Select a time</option>
+                    <option value="This week">This week</option>
+                    <option value="2–4 weeks ago">2–4 weeks ago</option>
+                    <option value="1–2 months ago">1–2 months ago</option>
+                    <option value="2–3 months ago">2–3 months ago</option>
+                    <option value="More than 3 months ago">More than 3 months ago</option>
+                  </select>
+                </div>
+                <p class="error-msg" id="error-bookedWhen" role="status" aria-live="polite"></p>
+              </div>
+
+              <!-- Experience -->
+              <div class="field" id="field-experience">
+                <label class="field-label" for="experience">How did it go? <span class="req-mark" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="experience" name="experience" class="input" required aria-required="true" aria-describedby="error-experience">
+                    <option value="">Select an option</option>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                    <option value="Okay – could be better">Okay – could be better</option>
+                    <option value="Disappointing">Disappointing</option>
+                  </select>
+                </div>
+                <p class="error-msg" id="error-experience" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- Comment -->
+            <div class="field field-full" id="field-comment">
+              <label class="field-label" for="comment">Suggestions, comments or others <span class="optional-tag">(optional)</span></label>
+              <textarea id="comment" name="comment" class="input input-textarea" rows="4" maxlength="500" placeholder="Anything you'd like us to know or add? (optional)" aria-describedby="comment-counter"></textarea>
+              <div class="field-meta">
+                <span class="field-hint" id="comment-hint">This helps us understand what matters to you.</span>
+                <span class="char-counter" id="comment-counter" aria-live="polite"><span id="commentCount">0</span>/500</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <p class="form-note">
+                <svg class="note-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 12.5 11 15l4.5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Your plan is generated on this page. No bookings are made.</span>
+              </p>
+              <button type="submit" class="btn-primary" id="submitBtn">
+                <span class="btn-label">Build my home care plan</span>
+                <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS (hidden until submit) -->
+    <section class="results-section" id="results" aria-labelledby="results-heading" hidden>
+      <div class="container">
+        <div class="results-top">
+          <div>
+            <p class="eyebrow">Your personalised plan</p>
+            <h2 id="results-heading" class="results-title">Your 90-day Home Care Plan</h2>
+            <p class="results-sub" id="resultsSubtitle"></p>
+          </div>
+          <button type="button" class="btn-secondary" id="resetBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7H4V4m0 3a8 8 0 1 0 2-5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Try another profile</span>
+          </button>
+        </div>
+
+        <div class="save-status" id="saveStatus" role="status" aria-live="polite"></div>
+
+        <div class="results-layout">
+          <div class="results-main">
+            <div class="card plan-card">
+              <div class="plan-card-header">
+                <div class="plan-card-header-left">
+                  <span class="plan-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 2v3M16 2v3M3.5 9h17M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m9 14 2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <div>
+                    <h3 class="plan-card-title">Your next 90 days</h3>
+                    <p class="plan-card-sub">A simple timeline based on what you told us.</p>
+                  </div>
+                </div>
+                <span class="plan-badge" id="planBadge">5 items</span>
+              </div>
+              <ol class="timeline" id="timelineList" aria-label="Care plan timeline">
+                <!-- Filled by app.js -->
+              </ol>
+            </div>
+
+            <div class="card insight-card" id="insightCard">
+              <div class="insight-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 18h6m-5 3h4m-2-18a7 7 0 0 0-4 12.7c.7.6 1 1.2 1 2.3h6c0-1.1.3-1.7 1-2.3A7 7 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <p class="insight-label">A note for your home</p>
+                <p class="insight-text" id="insightText"></p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="results-aside">
+            <div class="card homes-card">
+              <div class="homes-card-header">
+                <h3 class="homes-card-title">Homes like yours</h3>
+                <p class="homes-card-sub">Popular care categories for a <span id="homesLikeLabel"></span>.</p>
+              </div>
+              <div class="homes-grid" id="homesGrid">
+                <!-- Filled by app.js -->
+              </div>
+              <p class="homes-footnote">Suggestions are based on your profile details and common home care needs.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="results-footer-note">
+          <p><span class="footer-note-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>This plan is a helpful guide. You decide what to book and when. No bookings are made from this page.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-name">Home Care Planner</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span class="footer-sub">A simple planning tool for Urban Company customers</span>
+      </div>
+      <p class="footer-copy">&copy; <span id="footerYear"></span> Urban Company. Built as a planning aid.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
