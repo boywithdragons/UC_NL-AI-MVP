@@ -552,8 +552,15 @@
       lastService: lastServiceInput ? lastServiceInput.value : '',
       bookedWhen: (document.getElementById('bookedWhen').value || '').trim(),
       experience: (document.getElementById('experience').value || '').trim(),
+      bookAgain: getFeedbackValue('book_again'),
+      usePlanner: getFeedbackValue('use_planner'),
       comment: (document.getElementById('comment').value || '').trim()
     };
+  }
+
+  function getFeedbackValue(name) {
+    var selected = form.querySelector('input[name="' + name + '"]:checked');
+    return selected ? selected.value : 'Maybe';
   }
 
   function clearErrors() {
@@ -774,6 +781,8 @@
       lastService: values.lastService,
       bookedWhen: values.bookedWhen,
       experience: values.experience,
+      book_again: values.bookAgain,
+      use_planner: values.usePlanner,
       comment: values.comment || '',
       planGenerated: true,
       pageUrl: window.location.href
@@ -784,6 +793,7 @@
 
   function resetPlanner() {
     form.reset();
+    updateFeedbackToggles();
     clearErrors();
     clearSaveStatus();
     formFeedback.textContent = '';
@@ -822,6 +832,64 @@
         counter.classList.remove('near-limit');
       }
     }
+  }
+
+  function updateFeedbackToggles() {
+    var toggles = form.querySelectorAll('.feedback-toggle');
+    for (var i = 0; i < toggles.length; i++) {
+      var toggle = toggles[i];
+      var selected = toggle.querySelector('input[type="radio"]:checked');
+      var value = selected ? selected.value : 'Maybe';
+      toggle.setAttribute('data-value', value);
+
+      var radios = toggle.querySelectorAll('input[type="radio"]');
+      for (var j = 0; j < radios.length; j++) {
+        radios[j].setAttribute('aria-checked', radios[j].checked ? 'true' : 'false');
+      }
+    }
+  }
+
+  function selectFeedbackOption(toggle, clientX) {
+    var bounds = toggle.getBoundingClientRect();
+    if (!bounds.width) return;
+
+    var position = Math.floor(((clientX - bounds.left) / bounds.width) * 3);
+    position = Math.max(0, Math.min(2, position));
+    var radios = toggle.querySelectorAll('input[type="radio"]');
+    radios[position].checked = true;
+    updateFeedbackToggles();
+  }
+
+  function bindFeedbackToggles() {
+    var toggles = form.querySelectorAll('.feedback-toggle');
+    for (var i = 0; i < toggles.length; i++) {
+      (function (toggle) {
+        var radios = toggle.querySelectorAll('input[type="radio"]');
+        for (var j = 0; j < radios.length; j++) {
+          radios[j].addEventListener('change', updateFeedbackToggles);
+        }
+
+        toggle.addEventListener('pointerdown', function (event) {
+          if (event.button !== 0) return;
+          event.preventDefault();
+          if (toggle.setPointerCapture) toggle.setPointerCapture(event.pointerId);
+          selectFeedbackOption(toggle, event.clientX);
+          var selected = toggle.querySelector('input[type="radio"]:checked');
+          if (selected) selected.focus();
+        });
+        toggle.addEventListener('pointermove', function (event) {
+          if (toggle.hasPointerCapture && toggle.hasPointerCapture(event.pointerId)) {
+            selectFeedbackOption(toggle, event.clientX);
+          }
+        });
+        toggle.addEventListener('pointerup', function (event) {
+          if (toggle.hasPointerCapture && toggle.hasPointerCapture(event.pointerId)) {
+            toggle.releasePointerCapture(event.pointerId);
+          }
+        });
+      })(toggles[i]);
+    }
+    updateFeedbackToggles();
   }
 
   function bindLiveValidationClear() {
@@ -874,6 +942,9 @@
       updateCommentCounter();
     }
 
+    if (form) {
+      bindFeedbackToggles();
+    }
     bindLiveValidationClear();
   }
 

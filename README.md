@@ -1,6 +1,6 @@
 # Home Care Planner – Urban Company AI MVP
 
-A simple, static website that builds a personalised **90-day home care plan** for a visitor based on their home profile and last service. When someone submits the form, their answers (including any optional comment) are saved automatically to a **Google Sheet**.
+A simple, static website that builds a personalised **90-day home care plan** for a visitor based on their home profile and last service. When someone submits the form, their answers (including optional feedback and comments) are saved automatically to a **Google Sheet**.
 
 This project is built with plain HTML, CSS, and JavaScript. There is **no build step**, no server to run, and no API keys in the website code.
 
@@ -203,6 +203,7 @@ If the row appears — you’re done! 🎉
 - The website does **not** contain any API keys or secrets.
 - The only data sent anywhere is the form submission, and it goes **only** to the Google Apps Script URL you paste into `config.js`.
 - The optional comment is saved as plain text in your sheet (capped at 500 characters).
+- Optional "book again" and "use the planner" feedback is saved in two columns appended after the existing submission columns. Older submissions default to "Maybe".
 
 ---
 

@@ -36,5 +36,11 @@ You do NOT need to upload this CSV if you follow the main project README. The Ap
 10. Plan Generated
 11. Page URL
 12. Submission ID
+13. Book Again (optional; No, Maybe, or Yes)
+14. Use Planner (optional; No, Maybe, or Yes)
 
-Do not rename these columns unless you also update pps-script/Code.gs.
+The two feedback columns are appended after the existing columns so previous
+column positions remain unchanged. Older submissions default to "Maybe" for
+both questions.
+
+Do not rename these columns unless you also update apps-script/Code.gs.

@@ -381,6 +381,100 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   color: var(--ink-soft);
 }
 
+/* Optional feedback segmented controls */
+.feedback-grid {
+  margin-bottom: 20px;
+}
+.feedback-field {
+  min-width: 0;
+}
+.feedback-toggle {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  min-height: 48px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: #F8F6FB;
+  touch-action: pan-y;
+}
+.feedback-toggle-thumb {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: 6px;
+  background: var(--purple-soft);
+  box-shadow: 0 1px 3px rgba(31, 26, 46, 0.12);
+  pointer-events: none;
+  transition: transform var(--transition), background-color var(--transition);
+}
+.feedback-toggle[data-value="No"] .feedback-toggle-thumb {
+  background: #FBEAE8;
+}
+.feedback-toggle[data-value="Yes"] .feedback-toggle-thumb {
+  background: #5B21B6;
+}
+.feedback-option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+.feedback-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.feedback-option-label {
+  display: inline-block;
+  padding: 4px;
+  text-align: center;
+}
+.feedback-radio:focus-visible + .feedback-option-label {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.feedback-toggle[data-value="No"] .feedback-toggle-thumb {
+  transform: translateX(0);
+}
+.feedback-toggle[data-value="Maybe"] .feedback-toggle-thumb {
+  transform: translateX(100%);
+}
+.feedback-toggle[data-value="Yes"] .feedback-toggle-thumb {
+  transform: translateX(200%);
+}
+.feedback-toggle[data-value="No"] .feedback-option[data-value="No"],
+.feedback-toggle[data-value="Maybe"] .feedback-option[data-value="Maybe"] {
+  color: var(--ink);
+}
+.feedback-toggle[data-value="No"] .feedback-option[data-value="No"] {
+  color: #8F3028;
+}
+.feedback-toggle[data-value="Yes"] .feedback-option[data-value="Yes"] {
+  color: #FFFFFF;
+}
+
 /* Inputs */
 .input {
   display: block;
@@ -1096,6 +1190,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   .form-grid {
     grid-template-columns: 1fr 1fr;
     gap: 20px 24px;
+  }
+  .feedback-grid {
+    grid-template-columns: 1fr 1fr;
   }
   .form-actions {
     flex-direction: row;

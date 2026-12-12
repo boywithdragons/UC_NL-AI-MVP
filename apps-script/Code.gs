@@ -49,7 +49,9 @@ var HEADERS = [
   'Comment',
   'Plan Generated',
   'Page URL',
-  'Submission ID'
+  'Submission ID',
+  'Book Again',
+  'Use Planner'
 ];
 
 /**
@@ -108,6 +110,8 @@ function doPost(e) {
     var bookedWhen = safeCell_(data.bookedWhen);
     var experience = safeCell_(data.experience);
     var comment = safeCell_(data.comment || '');
+    var bookAgain = safeFeedbackValue_(data.book_again);
+    var usePlanner = safeFeedbackValue_(data.use_planner);
     var planGenerated = (data.planGenerated === true || data.planGenerated === 'true') ? 'TRUE' : 'FALSE';
     var pageUrl = safeCell_(data.pageUrl || '');
     var submissionId = Utilities.getUuid();
@@ -129,7 +133,9 @@ function doPost(e) {
       comment,
       planGenerated,
       pageUrl,
-      submissionId
+      submissionId,
+      bookAgain,
+      usePlanner
     ]);
 
     return jsonResponse_({ ok: true, id: submissionId });
@@ -184,7 +190,8 @@ function getOrCreateSheet_(ss) {
 }
 
 /**
- * Writes the header row if the sheet is empty.
+ * Writes initial headers and appends missing feedback headers without
+ * changing the existing column order.
  */
 function ensureHeader_(sheet) {
   var lastRow = sheet.getLastRow();
@@ -195,7 +202,34 @@ function ensureHeader_(sheet) {
     var headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
     headerRange.setFontWeight('bold');
     headerRange.setBackground('#F3EFFA');
+    return;
   }
+
+  var lastColumn = sheet.getLastColumn();
+  if (lastColumn === 0) {
+    return;
+  }
+
+  var existingHeaders = sheet.getRange(1, 1, 1, lastColumn).getValues()[0];
+  var missingHeaders = [];
+  for (var i = 0; i < HEADERS.length; i++) {
+    if (existingHeaders.indexOf(HEADERS[i]) === -1) {
+      missingHeaders.push(HEADERS[i]);
+    }
+  }
+  if (missingHeaders.length > 0) {
+    var newHeaderRange = sheet.getRange(1, lastColumn + 1, 1, missingHeaders.length);
+    newHeaderRange.setValues([missingHeaders]);
+    newHeaderRange.setFontWeight('bold');
+    newHeaderRange.setBackground('#F3EFFA');
+  }
+}
+
+/**
+ * Returns a supported optional feedback value, defaulting old submissions.
+ */
+function safeFeedbackValue_(value) {
+  return value === 'No' || value === 'Yes' || value === 'Maybe' ? value : 'Maybe';
 }
 
 /**

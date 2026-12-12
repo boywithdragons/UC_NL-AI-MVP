@@ -1,2 +1,2 @@
-﻿Timestamp,City,Home Type,Tenure,Household,Last Service,Booked When,Experience,Comment,Plan Generated,Page URL,Submission ID
-2026-05-15T10:30:00.000Z,Mumbai,2 BHK,Owner,Family with kids,AC Service,2?4 weeks ago,Good,Please remind me before monsoon.,TRUE,https://boywithdragons.github.io/UC_NL-AI-MVP/,sample-uuid-0001
+﻿Timestamp,City,Home Type,Tenure,Household,Last Service,Booked When,Experience,Comment,Plan Generated,Page URL,Submission ID,Book Again,Use Planner
+2026-05-15T10:30:00.000Z,Mumbai,2 BHK,Owner,Family with kids,AC Service,2?4 weeks ago,Good,Please remind me before monsoon.,TRUE,https://boywithdragons.github.io/UC_NL-AI-MVP/,sample-uuid-0001,Maybe,Maybe
